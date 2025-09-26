@@ -7,10 +7,10 @@ from tensorflow.keras.models import load_model
 from ultralytics import YOLO
 
 # ---- Load models ----
-yolo_model = YOLO("/Users/passionboy/Documents/devaplate/devaplate/models/sk.pt")
-char_model = load_model("/Users/passionboy/Desktop/devaplate_project/new.h5")
+yolo_model = YOLO("../models/sk.pt")
+char_model = load_model("../models/new.h5")
 
-with open("/Users/passionboy/Desktop/untitled folder/character_mapping.json", "r") as f:
+with open("../character_mapping.json", "r") as f:
     mappings = json.load(f)
 decoded = {int(k): v for k, v in mappings["decoded"].items()}
 
