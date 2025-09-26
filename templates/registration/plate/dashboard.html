@@ -1,0 +1,57 @@
+<!-- plate/templates/plate/dashboard.html -->
+{% extends "base.html" %} {% block title %}This is DashboardPage{% endblock %}
+{% block content %}
+<h2>Detect Number Plate</h2>
+
+<form
+  id="upload-form"
+  action="{% url 'detect_plate' %}"
+  method="post"
+  enctype="multipart/form-data"
+>
+  {% csrf_token %}
+  <input
+    type="file"
+    id="imageInput"
+    name="image"
+    accept="image/*"
+    style="display: none"
+  />
+  <button
+    type="button"
+    class="btn"
+    onclick="document.getElementById('imageInput').click()"
+  >
+    Select Image
+  </button>
+  <button type="submit" id="detectBtn" class="btn btn-primary" disabled>
+    Detect Number Plate
+  </button>
+
+  <div class="preview">
+    <img
+      id="previewImg"
+      alt="Preview"
+      style="display: none; max-width: 500px"
+    />
+  </div>
+</form>
+
+<script>
+  const input = document.getElementById("imageInput");
+  const preview = document.getElementById("previewImg");
+  const detectBtn = document.getElementById("detectBtn");
+
+  input.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      preview.src = ev.target.result;
+      preview.style.display = "block";
+      detectBtn.disabled = false; // Only enable AFTER selection
+    };
+    reader.readAsDataURL(file);
+  });
+</script>
+{% endblock %}

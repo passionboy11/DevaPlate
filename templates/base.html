@@ -1,0 +1,29 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}DevaPlate{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {% csrf_token %}
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="{% url 'index' %}" class="brand">DEVA PLATE</a>
+      <nav>
+        {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'history' %}">History</a>
+        <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'signup' %}">Sign Up</a>
+        {% endif %}
+      </nav>
+    </header>
+    <main class="container">{% block content %}{% endblock %}</main>
+    <script src="{% static 'js/upload.js' %}"></script>
+  </body>
+</html>

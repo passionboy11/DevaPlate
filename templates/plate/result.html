@@ -1,0 +1,12 @@
+<!-- plate/templates/plate/result.html -->
+{%extends "base.html"%} {%block title %}Result{% endblock %} {% block content%}
+<h2>Prediction Result</h2>
+<div class="result">
+  <img src="{{ image_url }}" alt="Uploaded" style="max-width: 500px" />
+  <div class="card">
+    <p><strong>Predicted Number Plate:</strong> {{ predicted }}</p>
+    <p><strong>Saved Path:</strong> {{ record.file_path }}</p>
+    <a class="btn" href="{% url 'history' %}">View History</a>
+  </div>
+</div>
+{% endblock %}

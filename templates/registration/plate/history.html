@@ -1,0 +1,140 @@
+<!-- plate/templates/plate/history.html -->
+{% extends "base.html" %} {% block title %}My Predictions History{% endblock %}
+{% block content %}
+<div class="history-container">
+  <div class="history-card">
+    <h2>📜 My Predictions</h2>
+    <p class="subtitle">Here’s a record of your past plate detections</p>
+
+    <div class="table-wrapper">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Predicted Plate</th>
+            <th>Date & Time</th>
+            <th>Local Path</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in records %}
+          <tr>
+            <td>
+              <img src="{{ r.image.url }}" alt="Plate" class="preview-img" />
+            </td>
+            <td class="highlight">{{ r.predicted_text }}</td>
+            <td>{{ r.created_at|date:"Y-m-d H:i" }}</td>
+            <td class="path-text">{{ r.file_path }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" class="empty-text">No predictions yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style>
+  .history-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background: #f5f7fa;
+    padding: 40px 20px;
+  }
+
+  .history-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.12);
+    width: 100%;
+    max-width: 1000px;
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  .history-card h2 {
+    margin-bottom: 10px;
+    color: #222;
+    text-align: center;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+  }
+
+  .styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .styled-table thead tr {
+    background: #007bff;
+    color: #fff;
+    text-align: left;
+  }
+
+  .styled-table th,
+  .styled-table td {
+    padding: 12px 15px;
+    font-size: 14px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .styled-table tbody tr:nth-of-type(even) {
+    background-color: #f9f9f9;
+  }
+
+  .styled-table tbody tr:hover {
+    background-color: #eef5ff;
+    transition: 0.3s;
+  }
+
+  .preview-img {
+    max-width: 120px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+  }
+
+  .highlight {
+    font-weight: bold;
+    color: #007bff;
+  }
+
+  .path-text {
+    font-size: 13px;
+    color: #555;
+    word-break: break-all;
+  }
+
+  .empty-text {
+    text-align: center;
+    font-style: italic;
+    color: #777;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+{% endblock %}

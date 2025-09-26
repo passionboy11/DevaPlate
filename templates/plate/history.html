@@ -1,0 +1,29 @@
+<!-- plate/templates/plate/history.html -->
+{% extends "base.html"%} {% block title %}My History Page ,,,,,, {% endblock %}
+{%block content %}
+<h2>My Predictions</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Image</th>
+      <th>Predicted Plate</th>
+      <th>When</th>
+      <th>Local Path</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in records %}
+    <tr>
+      <td><img src="{{ r.image.url }}" style="max-width: 160px" /></td>
+      <td>{{ r.predicted_text }}</td>
+      <td>{{ r.created_at|date:"Y-m-d H:i" }}</td>
+      <td>{{ r.file_path }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4">No predictions yet.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
